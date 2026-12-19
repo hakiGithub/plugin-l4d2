@@ -19,7 +19,7 @@
 - Maven 3.9+
 - Node.js 20+（仅构建前端时需要）
 
-插件依赖已发布的 GamePlatform Plugin SDK：
+插件依赖 GamePlatform Plugin SDK（Maven Central 发布坐标）：
 
 ```xml
 <dependency>
@@ -30,7 +30,7 @@
 </dependency>
 ```
 
-SDK 1.0.0 发布前，先在主平台仓库本地安装：
+若 Maven Central 尚未解析到 SDK 1.0.0，先在主平台仓库本地安装：
 
 ```bash
 mvn -f ../game_platform_manger/backend/sdk/pom.xml clean install

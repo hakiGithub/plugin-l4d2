@@ -136,8 +136,8 @@ class SourceModCfgServiceCandidatesTest {
         // 命中 meta 候选后循环即返回，多余的打桩会触发 Mockito 严格模式报错）
         when(instanceFileService.exists(eq(9L), contains("l4d2_health_rewards.cfg"))).thenReturn(true);
         String cfgContent = "// 击杀特感和女巫奖励血量\nsm_cvar health_reward_enable 1\n";
-        when(instanceFileService.readTextFile(eq(9L), contains("l4d2_health_rewards.cfg"), any(java.nio.charset.Charset.class)))
-                .thenReturn(cfgContent);
+        when(instanceFileService.downloadFileToMemory(eq(9L), contains("l4d2_health_rewards.cfg")))
+                .thenReturn(cfgContent.getBytes(StandardCharsets.UTF_8));
         com.gameplatform.plugin.l4d2.vo.config.ConfigItem item =
                 new com.gameplatform.plugin.l4d2.vo.config.ConfigItem();
         item.setKey("health_reward_enable");

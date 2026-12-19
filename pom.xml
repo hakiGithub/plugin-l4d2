@@ -1,24 +1,125 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <parent>
-        <groupId>com.gameplatform</groupId>
-        <artifactId>game-platform-parent</artifactId>
-        <version>1.0.0-SNAPSHOT</version>
-        <relativePath>../pom.xml</relativePath>
-    </parent>
-
-    <artifactId>plugin-l4d2</artifactId>
+    <groupId>com.gameplatform.plugin</groupId>
+    <artifactId>plugin-l4d2-parent</artifactId>
+    <version>1.0.0</version>
     <packaging>pom</packaging>
-    <name>L4D2 Plugin Aggregator</name>
-    <description>求生之路2 插件聚合模块（core）</description>
+
+    <name>Left 4 Dead 2 Plugin</name>
+    <description>Left 4 Dead 2 game enhancement plugin for GamePlatform Manager.</description>
+    <url>https://github.com/hakiGithub/plugin-l4d2</url>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <scm>
+        <connection>scm:git:https://github.com/hakiGithub/plugin-l4d2.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/hakiGithub/plugin-l4d2.git</developerConnection>
+        <url>https://github.com/hakiGithub/plugin-l4d2</url>
+    </scm>
+
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- Published on Maven Central under this GitHub-verified namespace. -->
+        <gameplatform.sdk.version>1.0.0</gameplatform.sdk.version>
+        <spring-boot.version>3.2.5</spring-boot.version>
+        <pf4j.version>3.10.0</pf4j.version>
+
+        <plugin.id>plugin-l4d2</plugin.id>
+        <plugin.class>com.gameplatform.plugin.l4d2.L4D2Plugin</plugin.class>
+        <plugin.version>1.0.0</plugin.version>
+        <plugin.provider>GamePlatform</plugin.provider>
+        <plugin.description>L4D2 游戏服务器增强插件</plugin.description>
+    </properties>
 
     <modules>
         <module>plugin-l4d2-core</module>
     </modules>
 
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.github.hakigithub</groupId>
+                <artifactId>game-platform-api</artifactId>
+                <version>${gameplatform.sdk.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.hakigithub</groupId>
+                <artifactId>game-platform-plugin</artifactId>
+                <version>${gameplatform.sdk.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                    <configuration>
+                        <release>${java.version}</release>
+                        <encoding>UTF-8</encoding>
+                        <!-- Spring 6.1 constructor injection relies on parameter names; do not
+                             declare annotationProcessorPaths here or PF4J's processor is skipped. -->
+                        <parameters>true</parameters>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>3.3.1</version>
+                    <configuration>
+                        <encoding>UTF-8</encoding>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>3.4.2</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.2.5</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
 </project>

@@ -1,0 +1,30 @@
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Maven / Java
+target/
+*.class
+*.log
+*.pid
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/test-results/
+
+# Generated plugin payloads (built by Vite and download-plugin-assets.sh)
+plugin-l4d2-core/src/main/resources/ui/
+plugin-l4d2-core/src/main/resources/ui-build-check/
+plugin-l4d2-core/src/main/resources/builtin-plugins/
+
+# Local environment
+.env
+.env.local
+.env.*.local
+.tmp/
+tmp/

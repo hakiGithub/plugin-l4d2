@@ -24,7 +24,7 @@
 ```xml
 <dependency>
     <groupId>io.github.hakigithub</groupId>
-    <artifactId>game-platform-plugin</artifactId>
+    <artifactId>gpm-plugin</artifactId>
     <version>1.0.0</version>
     <scope>provided</scope>
 </dependency>

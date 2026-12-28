@@ -35,7 +35,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.contains;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
@@ -177,9 +176,10 @@ class PluginInstallServiceUploadLoopTest {
 
         assertTrue(e.getMessage().contains("取消"));
         // 只有第一个文件拿到回调；取消后剩余文件不再上传
+        // Files.walk 的遍历顺序随文件系统而异，这里不假设具体哪个文件排在前面
         assertEquals(1, callbacks.size());
-        verify(instanceFileService, never())
-                .uploadLocalFile(eq(9L), contains("cfg/sourcemod/x.cfg"), anyString(), any());
+        verify(instanceFileService, times(1))
+                .uploadLocalFile(eq(9L), anyString(), anyString(), any());
         // 进度上报过解压完成与上传里程碑
         assertTrue(percents.contains(18));
         assertTrue(percents.stream().anyMatch(p -> p >= 20));

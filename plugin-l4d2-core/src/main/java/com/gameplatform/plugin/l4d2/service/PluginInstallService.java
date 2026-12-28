@@ -527,6 +527,9 @@ public class PluginInstallService {
                         configFiles.add(relative);
                     }
                 } catch (Exception e) {
+                    if (listener != null && listener.isCancelled()) {
+                        throw new L4D2PluginException(L4D2PluginException.BUSINESS, "任务已取消，中止安装", e);
+                    }
                     log.warn("上传插件文件失败 relPath={}, err={}", relative, e.getMessage());
                 } finally {
                     uploadedBefore[0] += item.size();

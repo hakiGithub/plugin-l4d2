@@ -396,13 +396,15 @@ class PluginStoreServiceTest {
         when(gitHubApiClient.getBlobContent(anyString())).thenReturn("file content");
         when(gitHubApiClient.getRawDownloadUrl(anyString())).thenReturn("https://raw.example.com/file");
 
-        // 阻塞 httpClient.downloadWithRetry 直到 latch 释放
+        // 小体积非 LFS 文件会走 writeTempFile 直接上传，不经过 httpClient.downloadWithRetry。
+        // 因此阻塞上传步骤（此时任务必然处于 DOWNLOADING 状态）直到测试主动释放 latch，
+        // 避免下载在 20ms 轮询间隙内完成导致偶发漏检 DOWNLOADING。
         CountDownLatch blockLatch = new CountDownLatch(1);
-        when(httpClient.downloadWithRetry(anyString(), anyString(), any(), any(), any(), anyInt()))
-                .thenAnswer(inv -> {
+        doAnswer(inv -> {
                     blockLatch.await(5, TimeUnit.SECONDS);
-                    return tempFile;
-                });
+                    return org.mockito.Mockito.RETURNS_DEFAULTS.answer(inv);
+                })
+                .when(instanceFileService).uploadLocalFile(anyLong(), anyString(), anyString());
 
         PluginStoreDownloadDTO dto = new PluginStoreDownloadDTO();
         dto.setInstanceId(1L);

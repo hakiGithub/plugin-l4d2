@@ -104,7 +104,10 @@ Push-Location frontend; npm run test; Pop-Location
 
 ### GitHub Actions 自动构建
 
-仓库内置 [`.github/workflows/build.yml`](.github/workflows/build.yml)。push 到 `main`/`master`、Pull Request 或手动触发时，CI 会检出公开的主仓库源码安装 SDK，构建前端、运行单元测试并执行 `mvn clean package`，最后把 `plugin-l4d2-core/target/plugin-l4d2-core-1.0.0.jar` 作为 Artifact `plugin-l4d2-jar` 上传（保留 30 天）；推送 `v*` 标签时还会创建 GitHub Release 并附上 JAR。
+仓库内置两条互不干扰的工作流：
+
+- **单元测试 CI（[`.github/workflows/build.yml`](.github/workflows/build.yml)，工作流名 `test`）**：push 到 `main`/`master`、提交 Pull Request 时自动触发，只从 Maven Central 解析 GamePlatform SDK 并执行 `mvn -B clean test`；**不构建前端、不打包 JAR、不上传任何产物**，推送 `v*` tag 也不会触发。
+- **手动打包 JAR（[`.github/workflows/release.yml`](.github/workflows/release.yml)，工作流名 `release`）**：只在 Actions 页面手动 `Run workflow` 触发，用于功能积累一批后打包看效果。流程包含前端构建、`mvn -B clean package` 与 `plugin.properties`/`ui/index.html`/`Plugin-Id` 校验；内置 SourceMod 资源（约 118MB）会从主仓库 `assets-v1` Release 下载并缓存；产物只上传到该次 Actions 运行页的 **Artifacts**（名称 `plugin-l4d2-jar`，保留 30 天）供下载测试，**不会创建或上传到 GitHub Release**。
 
 内置 SourceMod 插件资源（约 118MB）不在 Git 中，CI 会从主仓库 `assets-v1` Release 自动下载并缓存。
 
